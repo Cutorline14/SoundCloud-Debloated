@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SoundCloud Debloated
 // @namespace    soundcloud-limpio
-// @version      1.2.1
+// @version      1.2.2
 // @description  Hides what you don't need on SoundCloud: promotions, artist tools, legal links and more. You choose what.
 // @description:es  Oculta lo que sobra en SoundCloud: promociones, herramientas de artista, enlaces legales y más. Tú eliges qué.
 // @description:de  Blendet aus, was auf SoundCloud stört: Werbung, Künstler-Tools, rechtliche Links und mehr. Du entscheidest, was.
@@ -3764,7 +3764,7 @@ function abrirPanel() {
   if (uno("#sl-panel")) return;
   const panel = crear("dialog");
   panel.id = "sl-panel";
-  panel.autofocus = true; // si no, al abrirlo saldría marcada la ×
+  panel.tabIndex = -1;
   const lista = crear("div", "sl-lista");
   const casillas = {}, textos = enAjustes();
 
@@ -3827,6 +3827,7 @@ function abrirPanel() {
   document.body.append(panel);
   pintar();
   panel.showModal();
+  panel.focus(); // si no, al abrirlo saldría marcada la ×
 }
 
 /* ========== Arranque ========== */
