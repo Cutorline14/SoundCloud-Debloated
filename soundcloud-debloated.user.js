@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SoundCloud Debloated
 // @namespace    soundcloud-limpio
-// @version      1.2.4
+// @version      1.2.5
 // @description  Hides what you don't need on SoundCloud: promotions, artist tools, legal links and more. You choose what.
 // @description:es  Oculta lo que sobra en SoundCloud: promociones, herramientas de artista, enlaces legales y más. Tú eliges qué.
 // @description:de  Blendet aus, was auf SoundCloud stört: Werbung, Künstler-Tools, rechtliche Links und mehr. Du entscheidest, was.
@@ -755,7 +755,7 @@ html[data-sl~="ocultar-youtube"] .playControls.sl-con-yt .playControls__queue { 
 #sl-panel header { display: flex; align-items: center; gap: 8px; padding: 14px 24px 6px; }
 #sl-panel header h1 { margin: 0; font-size: 18px; font-weight: 600; color: inherit; }
 #sl-panel header span { flex: 1; color: var(--suave); }
-#sl-panel .sl-lista { max-height: calc(80vh - 110px); overflow-y: auto; padding: 0 24px 14px; }
+#sl-panel .sl-lista { max-height: calc(80vh - 110px); overflow-y: auto; padding: 0 24px 14px; scrollbar-width: thin; scrollbar-color: #8b8b8b transparent; }
 #sl-panel label { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0; padding: 5px 0; color: inherit; font: inherit; cursor: pointer; }
 #sl-panel .sl-principal { padding: 14px 0 0; font-weight: 600; }
 #sl-panel input { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--acento); }
