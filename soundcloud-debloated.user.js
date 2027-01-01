@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SoundCloud Debloated
 // @namespace    soundcloud-limpio
-// @version      1.2.6
+// @version      1.3.0
 // @description  Hides what you don't need on SoundCloud: promotions, artist tools, legal links and more. You choose what.
 // @description:es  Oculta lo que sobra en SoundCloud: promociones, herramientas de artista, enlaces legales y más. Tú eliges qué.
 // @description:de  Blendet aus, was auf SoundCloud stört: Werbung, Künstler-Tools, rechtliche Links und mehr. Du entscheidest, was.
@@ -41,7 +41,7 @@ const GRUPOS = [
   // Inicio, columna derecha
   [["saludo", true], ["herramientas", true], ["cuota", true], ["seguir", true], ["nuevas", false], ["gustados", false], ["historial", false]],
   // Biblioteca
-  [["biblioteca", true], ["pestanas", true], ["cuadros", true], ["sin-corazon", true], ["lupa", true]],
+  [["biblioteca", true], ["pestanas", true], ["cuadros", true], ["sin-corazon", true], ["lupa", true], ["creadas", false], ["sin-frase", false]],
   // Canción y reproductor
   [["youtube", true], ["portada-fija", true], ["intro", true], ["ocultar-youtube", true], ["compartir", true], ["subir-portada", true], ["siguiente", true], ["orden-menu", true], ["avisos-oscuros", true], ["en-blanco", true], ["pagina-sigue", true], ["reintentar", true], ["una-sola", true], ["rueda-volumen", true]]
 ];
@@ -106,6 +106,8 @@ Only Likes, Playlists and History
 Likes always as a grid, without the title or View
 Likes without the heart next to each title
 Magnifying glass instead of the word Filter
+Playlists: show only the ones you created when you open it
+Playlists: hide the text “Hear your own playlists and the playlists you’ve liked”
 Locked Go+ tracks: play them with YouTube
 YouTube: prefer the cover-only version (lighter)
 YouTube: skip music video intros
@@ -147,6 +149,8 @@ Solo Likes, Playlists e History
 Likes siempre en cuadrados, sin título ni View
 Likes sin el corazón junto a cada título
 Lupa en vez de la palabra Filter
+Playlists: al entrar, mostrar solo las creadas por ti
+Playlists: quitar el texto «Hear your own playlists and the playlists you’ve liked»
 Canciones Go+ bloqueadas: ponerlas con YouTube
 YouTube: mejor la versión con solo la portada (más ligera)
 YouTube: saltar la introducción de los videoclips
@@ -188,6 +192,8 @@ Nur Likes, Playlists und Verlauf
 Likes immer als Raster, ohne Titel und Ansicht
 Likes ohne Herz neben jedem Titel
 Lupe statt des Wortes „Filter“
+Playlists: beim Öffnen nur die selbst erstellten zeigen
+Playlists: Text über der Liste ausblenden
 Gesperrte Go+-Tracks mit YouTube abspielen
 YouTube: Version nur mit Cover bevorzugen (leichter)
 YouTube: Intros von Musikvideos überspringen
@@ -229,6 +235,8 @@ Uniquement J'aime, Playlists et Historique
 J'aime toujours en grille, sans titre ni affichage
 J'aime sans le cœur à côté de chaque titre
 Loupe à la place du mot Filtrer
+Playlists : à l'ouverture, n'afficher que celles que vous avez créées
+Playlists : masquer le texte au-dessus de la liste
 Titres Go+ bloqués : les lire avec YouTube
 YouTube : préférer la version avec pochette seule (plus légère)
 YouTube : passer l'intro des clips
@@ -270,6 +278,8 @@ Solo Mi piace, Playlist e Cronologia
 Mi piace sempre a griglia, senza titolo né vista
 Mi piace senza il cuore accanto a ogni titolo
 Lente al posto della parola Filtra
+Playlist: all'apertura mostra solo quelle create da te
+Playlist: nascondi il testo sopra l'elenco
 Brani Go+ bloccati: riproducili con YouTube
 YouTube: preferisci la versione con sola copertina (più leggera)
 YouTube: salta l'introduzione dei videoclip
@@ -311,6 +321,8 @@ Alleen Likes, Playlists en Geschiedenis
 Likes altijd als raster, zonder titel of weergave
 Likes zonder hartje naast elke titel
 Vergrootglas in plaats van het woord Filter
+Playlists: bij openen alleen je eigen playlists tonen
+Playlists: tekst boven de lijst verbergen
 Vergrendelde Go+-tracks afspelen met YouTube
 YouTube: voorkeur voor de versie met alleen de hoes (lichter)
 YouTube: intro's van videoclips overslaan
@@ -352,6 +364,8 @@ Tylko Polubienia, Playlisty i Historia
 Polubienia zawsze w siatce, bez tytułu i widoku
 Polubienia bez serca obok każdego tytułu
 Lupa zamiast słowa Filtruj
+Playlisty: po otwarciu pokazuj tylko utworzone przez Ciebie
+Playlisty: ukryj tekst nad listą
 Zablokowane utwory Go+: odtwarzaj przez YouTube
 YouTube: preferuj wersję z samą okładką (lżejszą)
 YouTube: pomijaj wstępy teledysków
@@ -393,6 +407,8 @@ Só Curtidas, Playlists e Histórico
 Curtidas sempre em grade, sem título nem visualização
 Curtidas sem o coração ao lado de cada título
 Lupa em vez da palavra Filtrar
+Playlists: ao abrir, mostrar só as criadas por você
+Playlists: ocultar o texto acima da lista
 Faixas Go+ bloqueadas: tocar com o YouTube
 YouTube: preferir a versão só com a capa (mais leve)
 YouTube: pular a introdução dos videoclipes
@@ -434,6 +450,8 @@ Bara Gillade, Spellistor och Historik
 Gillade alltid i rutnät, utan titel och vy
 Gillade utan hjärtat bredvid varje titel
 Förstoringsglas i stället för ordet Filter
+Spellistor: visa bara dina egna när du öppnar
+Spellistor: dölj texten ovanför listan
 Låsta Go+-låtar: spela dem med YouTube
 YouTube: föredra versionen med bara omslag (lättare)
 YouTube: hoppa över musikvideors intro
@@ -475,6 +493,8 @@ Artist Studio в меню профиля
 Likes всегда сеткой, без заголовка и View
 Likes без сердечка у каждого названия
 Лупа вместо слова Filter
+Playlists: при открытии показывать только созданные вами
+Playlists: скрыть текст над списком
 Заблокированные треки Go+: включать через YouTube
 YouTube: предпочитать версию только с обложкой (легче)
 YouTube: пропускать вступления клипов
@@ -516,6 +536,8 @@ Likes、Playlists、History だけを表示
 Likes を常にグリッドで表示（見出しと View なし）
 Likes の曲名の横のハートを消す
 Filter の文字の代わりに虫めがね
+Playlists：開いたときに自分が作成したものだけを表示
+Playlists：一覧の上の文章を隠す
 ロックされた Go+ の曲を YouTube で再生
 YouTube：ジャケットのみの版を優先（軽い）
 YouTube：ミュージックビデオのイントロを飛ばす
@@ -557,6 +579,8 @@ Library 直接打开 Likes
 Likes 始终以网格显示，不含标题和 View
 Likes 中不显示标题旁的爱心
 用放大镜代替 Filter 文字
+Playlists：打开时只显示你创建的
+Playlists：隐藏列表上方的文字
 锁定的 Go+ 曲目：用 YouTube 播放
 YouTube：优先选择仅封面的版本（更省资源）
 YouTube：跳过音乐视频的片头
@@ -615,6 +639,7 @@ const OCULTAR = {
   "cuadros": `
     .collectionSection__top:has(.listDisplayToggle) > .collectionSection__subHeading,
     .collectionSection__action:has(> .listDisplayToggle)`,
+  "sin-frase": `.collectionSection[data-sl-playlists] .collectionSection__subHeading`,
   // Solo el corazón: el candado de las canciones privadas va detrás y se queda.
   "sin-corazon": `
     .collectionSection[data-sl-likes] .playableTile__mainHeadingLike,
@@ -774,7 +799,7 @@ html[data-sl~="ocultar-youtube"] .playControls.sl-con-yt .playControls__queue { 
 // La página de la canción va en un marco aparte: el script funciona también ahí dentro.
 const EN_MARCO = window.top !== window.self;
 const RAIZ = document.documentElement;
-const RUTA_LIKES = "/you/likes";
+const RUTA_LIKES = "/you/likes", RUTA_PLAYLISTS = "/you/sets";
 
 const uno = (selector, dentro = document) => dentro.querySelector(selector);
 const todos = (selector, dentro = document) => [...dentro.querySelectorAll(selector)];
@@ -1104,6 +1129,23 @@ function pintarCopia(datos) {
 function marcarLikes() {
   if (location.pathname !== RUTA_LIKES) return;
   for (const lista of todos(".l-collection .collectionSection:not([data-sl-likes])")) lista.setAttribute("data-sl-likes", "");
+}
+
+// Playlists: se elige «Created» en el menú de SoundCloud nada más aparecer la página. El menú se abre y se cierra
+// en el mismo instante, antes de que se pinte nada. Solo al entrar: luego puedes cambiar a All o Liked.
+function prepararPlaylists() {
+  if (location.pathname !== RUTA_PLAYLISTS) return;
+  for (const seccion of todos(".l-collection .collectionSection:not([data-sl-playlists])")) {
+    const boton = uno(".collectionSection__filterSelect button", seccion);
+    if (!boton) continue;
+    seccion.setAttribute("data-sl-playlists", "");
+    if (!activa("creadas")) continue;
+    boton.click();
+    const menu = document.getElementById(boton.getAttribute("aria-owns")), creadas = menu && uno('[data-link-id="owned"]', menu);
+    if (creadas) creadas.click();
+    else if (menu) boton.click(); // no está: se cierra y se queda como venía
+    boton.blur();
+  }
 }
 
 /* ========== Canción: Share en los 3 puntos ========== */
@@ -3855,6 +3897,7 @@ function mantener() {
   const enInicio = ["/", "/discover"].includes(location.pathname);
   vigilarInicio(enInicio);
   marcarLikes();
+  prepararPlaylists();
   vigilarVolumen();
   ponerLikes();
   ponerSaludo(enInicio);
@@ -3870,6 +3913,7 @@ function vigilarPagina() {
     // SoundCloud rehace la cabecera al arrancar: el botón Likes vuelve antes de que se note.
     if (!EN_MARCO) {
       rechazarCookies();
+      prepararPlaylists();
       ponerLikes();
       vigilarCancion();
       // Botones recién puestos: se arreglan antes de que se pinten.
