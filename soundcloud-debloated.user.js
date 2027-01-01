@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SoundCloud Debloated
 // @namespace    soundcloud-limpio
-// @version      1.3.1
+// @version      1.3.2
 // @description  Hides what you don't need on SoundCloud: promotions, artist tools, legal links and more. You choose what.
 // @description:es  Oculta lo que sobra en SoundCloud: promociones, herramientas de artista, enlaces legales y más. Tú eliges qué.
 // @description:de  Blendet aus, was auf SoundCloud stört: Werbung, Künstler-Tools, rechtliche Links und mehr. Du entscheidest, was.
@@ -1421,8 +1421,9 @@ html[data-sl~="youtube"] :is(.playableTile, .soundBadge) ${INSIGNIA}, html[data-
 /* Página de la canción: fuera los avisos de Go+ y se puede pulsar la onda */
 html[data-sl~="youtube"] :is([data-sl-anuncio], [data-sl-banner], [data-sl-aviso], [data-sl-invitacion]) { display: none !important; }
 html[data-sl~="youtube"] [data-sl-onda] { pointer-events: auto !important; cursor: pointer !important; touch-action: none; }
-/* La franja de comentar se vacía pero sigue tapando la mitad de abajo de la onda: ahí el ratón no la mueve, como en las normales */
-html[data-sl~="youtube"] [data-sl-sin-comentar] { cursor: default !important; }
+/* La franja de comentar se vacía pero sigue tapando la mitad de abajo de la onda: ahí el ratón no la mueve, como en las normales.
+   Empieza 10 px por encima de la línea horizontal: se recortan, para que la onda responda hasta la misma línea */
+html[data-sl~="youtube"] [data-sl-sin-comentar] { cursor: default !important; clip-path: inset(10px 0 0); }
 html[data-sl~="youtube"] [data-sl-sin-comentar] * { visibility: hidden !important; }
 /* El play grande, con los colores que lleva en las canciones normales */
 html[data-sl~="youtube"] :is([data-sl-play], main a[aria-label*="Go+"]) { color: var(--mui-palette-contrast-contrastText) !important; background-color: transparent !important; outline-color: var(--mui-palette-contrast-main) !important; }
