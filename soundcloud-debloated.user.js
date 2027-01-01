@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SoundCloud Debloated
 // @namespace    soundcloud-limpio
-// @version      1.3.0
+// @version      1.3.1
 // @description  Hides what you don't need on SoundCloud: promotions, artist tools, legal links and more. You choose what.
 // @description:es  Oculta lo que sobra en SoundCloud: promociones, herramientas de artista, enlaces legales y más. Tú eliges qué.
 // @description:de  Blendet aus, was auf SoundCloud stört: Werbung, Künstler-Tools, rechtliche Links und mehr. Du entscheidest, was.
@@ -1419,8 +1419,11 @@ html[data-sl~="youtube"] :is(.playableTile, .soundBadge) ${INSIGNIA}, html[data-
 :is([data-sl-suena="si"] .sc-button-play, .sound:has([data-sl-suena="si"]) [data-sl-go-lista]) svg path { d: path("${ICONO_PAUSA_24}"); }
 
 /* Página de la canción: fuera los avisos de Go+ y se puede pulsar la onda */
-html[data-sl~="youtube"] :is([data-sl-anuncio], [data-sl-banner], [data-sl-aviso], [data-sl-sin-comentar], [data-sl-invitacion]) { display: none !important; }
+html[data-sl~="youtube"] :is([data-sl-anuncio], [data-sl-banner], [data-sl-aviso], [data-sl-invitacion]) { display: none !important; }
 html[data-sl~="youtube"] [data-sl-onda] { pointer-events: auto !important; cursor: pointer !important; touch-action: none; }
+/* La franja de comentar se vacía pero sigue tapando la mitad de abajo de la onda: ahí el ratón no la mueve, como en las normales */
+html[data-sl~="youtube"] [data-sl-sin-comentar] { cursor: default !important; }
+html[data-sl~="youtube"] [data-sl-sin-comentar] * { visibility: hidden !important; }
 /* El play grande, con los colores que lleva en las canciones normales */
 html[data-sl~="youtube"] :is([data-sl-play], main a[aria-label*="Go+"]) { color: var(--mui-palette-contrast-contrastText) !important; background-color: transparent !important; outline-color: var(--mui-palette-contrast-main) !important; }
 html[data-sl~="youtube"] :is([data-sl-play], main a[aria-label*="Go+"]):hover { background-color: var(--mui-palette-contrast-hoverFill) !important; }
@@ -3665,29 +3668,6 @@ function ponerIcono(boton, sonando) {
   }
 }
 
-// El trozo entre lo que ha sonado y el ratón: una copia de las rayitas claras, a medio tono.
-function pintarAsomo(onda, desde, largo) {
-  const svg = uno("svg", onda);
-  let trozo = uno("[data-sl-asomo]", svg);
-  if (largo <= 0) return trozo?.remove();
-  if (!trozo) {
-    const sonadas = todos('g[clip-path*="-played"]', svg).find((g) => !g.getAttribute("clip-path").includes("-unplayed"));
-    if (!sonadas) return;
-    const nuevo = (nombre) => document.createElementNS(svg.namespaceURI, nombre);
-    const recorte = nuevo("clipPath"), copia = sonadas.cloneNode(true);
-    trozo = nuevo("g");
-    trozo.setAttribute("data-sl-asomo", "");
-    recorte.id = "sl-asomo";
-    recorte.append(nuevo("rect"));
-    copia.setAttribute("clip-path", "url(#sl-asomo)");
-    copia.setAttribute("opacity", ".5");
-    trozo.append(recorte, copia);
-    svg.append(trozo);
-  }
-  const caja = uno("rect", trozo);
-  for (const [k, v] of Object.entries({ x: desde, y: 0, width: largo, height: svg.viewBox.baseVal.height })) caja.setAttribute(k, v);
-}
-
 function pintarPagina() {
   const { hero, plays, estado, previa } = pagina;
   if (!hero?.isConnected) return;
@@ -3704,9 +3684,8 @@ function pintarPagina() {
   for (const onda of todos("[data-sl-onda]", hero)) {
     if (!parte && !real && !onda.dataset.slPintada) continue;
     onda.dataset.slPintada = parte || real ? "1" : "";
-    // Lo sonado, y más claro lo que hay hasta el ratón.
-    const ancho = uno("svg", onda).viewBox.baseVal.width, hasta = ancho * Math.min(real, parte);
-    pintarAsomo(onda, hasta, ancho * Math.max(real, parte) - hasta);
+    // Como SoundCloud: lo claro llega hasta el ratón, esté delante o detrás de la raya, que se queda donde suena.
+    const ancho = uno("svg", onda).viewBox.baseVal.width, hasta = ancho * parte;
     const sonado = uno('clipPath[id$="-played"] rect', onda), resto = uno('clipPath[id$="-unplayed"] rect', onda);
     sonado?.setAttribute("width", hasta);
     resto?.setAttribute("x", hasta);
